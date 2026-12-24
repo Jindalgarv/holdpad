@@ -1,0 +1,25 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test
+        run: swift test
+      - name: Build the app
+        run: ./scripts/build.sh
+      - name: Zip the app
+        run: ditto -c -k --keepParent build/HoldPad.app HoldPad.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: HoldPad
+          path: HoldPad.zip

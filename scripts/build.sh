@@ -27,17 +27,9 @@ cp Support/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # Leftover Finder details on copied files would make signing fail.
 xattr -cr "$APP"
 
-# Sign with the certificate from make-certificate.sh if there is one, so Accessibility access lasts.
-# Otherwise "-" signs without one, and macOS treats every build as a new app.
-IDENTITY="${HOLDPAD_SIGN_IDENTITY:-}"
-if [ -z "$IDENTITY" ]; then
-    IDENTITY="$(security find-identity -p codesigning | awk '/"HoldPad Local Signing"/ { print $2; exit }')"
-fi
-if [ -z "$IDENTITY" ]; then
-    IDENTITY="-"
-    echo "Tip: run scripts/make-certificate.sh once to keep Accessibility access between builds."
-fi
-codesign --force --sign "$IDENTITY" "$APP"
+# "-" signs the app without a certificate, so macOS treats every build as a new app.
+# If you have a signing certificate, put its name in HOLDPAD_SIGN_IDENTITY to avoid that.
+codesign --force --sign "${HOLDPAD_SIGN_IDENTITY:--}" "$APP"
 echo "Built $APP"
 
 if [ "${1:-}" = "--install" ]; then

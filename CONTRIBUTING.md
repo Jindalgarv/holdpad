@@ -9,7 +9,7 @@ Bug reports, ideas and pull requests are welcome.
 swift test              # runs the unit tests (needs Xcode, not just the command line tools)
 ```
 
-Run `./scripts/make-certificate.sh` once, so macOS keeps Accessibility access between builds. To use a certificate of your own, set `HOLDPAD_SIGN_IDENTITY` to its name.
+macOS asks for Accessibility access again after every build. If you have a code-signing certificate, set `HOLDPAD_SIGN_IDENTITY` to its name to avoid that.
 
 ## Where things go
 

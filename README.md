@@ -44,24 +44,15 @@ You need macOS 14 or later and Apple's command line tools (`xcode-select --insta
 ```sh
 git clone https://github.com/jindalgarv/holdpad.git
 cd holdpad
-./scripts/make-certificate.sh
 ./scripts/build.sh --install
 ```
 
-1. If macOS asks whether `codesign` may use a key, enter your Mac password and choose **Always Allow**.
-2. HoldPad appears in the menu bar and asks for **Accessibility** access. Turn it on in System Settings → Privacy & Security → Accessibility. HoldPad needs it to notice the held key, keep the pointer still and press shortcuts for you.
-3. Hold right ⌥ and slide a finger up the right edge.
+1. HoldPad appears in the menu bar and asks for **Accessibility** access. Turn it on in System Settings → Privacy & Security → Accessibility. HoldPad needs it to notice the held key, keep the pointer still and press shortcuts for you.
+2. Hold right ⌥ and slide a finger up the right edge.
 
-**To update,** run `git pull` and then `./scripts/build.sh --install`.
+**To update,** run `git pull` and then `./scripts/build.sh --install`. macOS sees each build as a new app, so it asks for Accessibility access again.
 
-**To remove it,** quit HoldPad and delete it from Applications. Your settings are in `~/.config/holdpad`, and the signing certificate is in Keychain Access as “HoldPad Local Signing”.
-
-<details>
-<summary>What does <code>make-certificate.sh</code> do?</summary>
-
-macOS remembers permissions by an app's signature. Without a certificate, each build has a new signature, so you'd have to allow HoldPad again after every update. The script makes a certificate on your Mac and keeps it in your login keychain. It's optional, and you only run it once.
-
-</details>
+**To remove it,** quit HoldPad and delete it from Applications. Your settings are in `~/.config/holdpad`.
 
 ## Choose the key
 

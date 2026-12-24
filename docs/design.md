@@ -62,4 +62,4 @@ A match needs a score of at least 0.88 and a lead of at least 0.01 over the next
 ## Risks
 
 - `MultitouchSupport` and `DisplayServices` are private Apple frameworks. A macOS update can change or remove them, and the App Store doesn't accept apps that use them.
-- macOS ties Accessibility access to the app's signature. A build without a certificate gets a new signature each time, so `make-certificate.sh` makes one for the Mac it runs on.
+- macOS ties Accessibility access to the app's signature. A build without a certificate gets a new signature each time, so access has to be granted again after a rebuild.
